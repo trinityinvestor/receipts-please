@@ -2,11 +2,13 @@
 
 A deploy receipt you can check yourself. Verification, not trust.
 
+An independent proposal to Manifest Network, by Ilya. Not affiliated with or endorsed by Manifest Network. The page's colours follow their public site so it reads familiarly; no logo, image or text of theirs is used.
+
 Everything is a self-verifying object, addressed by its hash. A Manifest lease already carries the hash of its manifest. The manifest is off-chain, it names images by tag, and an update breaks the match. The receipt closes all three: one small record that ties the manifest, the lease and each image digest together, with rules anyone can re-check.
 
 ## Open it
 
-https://uor.foundation/prism/holospace/space.html#app=blake3:7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232&from=https%3A%2F%2Fraw.githubusercontent.com%2Ftrinityinvestor%2Freceipts-please%2Fmain%2F
+https://uor.foundation/prism/holospace/space.html#app=blake3:54d2f38be9e787742d6493e78db3e67458be0d4409cbd1106d397452d1d0ce3e&from=https%3A%2F%2Fraw.githubusercontent.com%2Ftrinityinvestor%2Freceipts-please%2Fmain%2F
 
 Your browser takes the bytes only if they hash to the label in the link. Then try to fool it.
 
@@ -42,7 +44,7 @@ Nothing replaced. The receipt sits beside the lease and speaks the formats Manif
 
 Node.js 22 or later, nothing else. Run the published app:
 
-    npx prism-code@0.11.15 run "holo://blake3:7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232?from=github:trinityinvestor/receipts-please"
+    npx prism-code@0.11.15 run "holo://blake3:54d2f38be9e787742d6493e78db3e67458be0d4409cbd1106d397452d1d0ce3e?from=github:trinityinvestor/receipts-please"
 
 Or re-prove it from this source. Lean's kernel checks every theorem on your machine and every example is replayed:
 
@@ -61,7 +63,7 @@ Or re-prove it from this source. Lean's kernel checks every theorem on your mach
 | `bench/` | Scripts that read public endpoints and time things, the raw reads, and the results. |
 | `BENCHMARKS.md` | Every figure, with hardware, workload, sample and what is absent. |
 | `model/`, `features/` | The register of each guarantee, its theorem and its scenario. |
-| `7460c338…` | The current build of the app, a file named by its BLAKE3 hash. Three earlier builds sit beside it under their own hashes. |
+| `54d2f38b…` | The current build of the app, a file named by its BLAKE3 hash. Four earlier builds sit beside it under their own hashes. |
 | `b6e1b47b…`, `derived/` | The proof bundle and the pointer from the model to it. |
 
 Every decision is in the two LexLean files. The page and the scripts are thin shells: they draw, fetch and count. LexLean has no prose form, so this README and the page text are written by hand.
@@ -85,6 +87,20 @@ Not shown: that a provider ran these bytes. That needs one field from the provid
 - [mcp](https://github.com/UOR-Foundation/mcp): the entry point for building Prism apps with an agent
 
 Related research: [Same Data, Different Bytes](https://arxiv.org/abs/2610.24916), accepted at the NANDA Workshop.
+
+## The container image
+
+For a deploy on the Manifest Network there is a container image, built by `.github/workflows/image.yml` on each push to `main` that changes it, and published at `ghcr.io/trinityinvestor/receipts-please`. Refer to it by digest, never by tag: a tag that moves is the gap the receipt exists to close. The digest of each build is in that build's summary.
+
+The image decides nothing. It serves the app file named by its BLAKE3 hash, and the browser takes the bytes only if they match.
+
+What is inside it, each part under its own licence:
+
+| Part | From | Licence |
+|---|---|---|
+| nginx, unprivileged | `nginxinc/nginx-unprivileged:1.27-alpine`, pinned by digest in `Dockerfile` | BSD-2-Clause (nginx); the Alpine base carries its packages' own licences |
+| The viewer | [Hologram-Technologies/holospace-shell](https://github.com/Hologram-Technologies/holospace-shell) at the commit prism-code pins; every file checked against its BLAKE3 pin | Apache-2.0; its bundled parts (xterm.js, the xterm fit add-on, prism-code, v86) keep their MIT and BSD licence files, which are in the image |
+| The app | This repository | Apache-2.0 |
 
 ## Licence
 

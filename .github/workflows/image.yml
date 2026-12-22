@@ -3,7 +3,6 @@
 # the viewer against the BLAKE3 pins that prism-code ships, the app against its own name.
 name: image
 on:
-  workflow_dispatch:
   push:
     branches: [main]
     paths: [Dockerfile, .github/workflows/image.yml]
@@ -11,7 +10,7 @@ permissions:
   contents: read
   packages: write
 env:
-  APP: 7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232
+  APP: 54d2f38be9e787742d6493e78db3e67458be0d4409cbd1106d397452d1d0ce3e
   VIEWER: https://uor.foundation/prism/holospace/
   IMAGE: ghcr.io/${{ github.repository }}
 jobs:

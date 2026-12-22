@@ -1,0 +1,20 @@
+{
+  "schema": "prism/theme/1",
+  "name": "Manifest",
+  "modes": ["dark"],
+  "dark": {
+    "background": "#1a222b",
+    "foreground": "#f9f9f9",
+    "card": "#141a21",
+    "card-foreground": "#f9f9f9",
+    "muted": "#141a21",
+    "muted-foreground": "#8f9dae",
+    "border": "#283f5f",
+    "primary": "#699ce4",
+    "primary-foreground": "#0b1118",
+    "brand": "#699ce4",
+    "brand-foreground": "#0b1118"
+  },
+  "radius": { "md": "0rem", "lg": "0rem", "xl": "0rem" },
+  "font": { "display": "Poppins, Archivo", "sans": "Work Sans, Inter" }
+}
