@@ -1,0 +1,220 @@
+\begin{lexlean}{Proposal}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{App}
+\title{Text application model}
+\begin{semanticmodule}
+
+definition{
+  name: leases,
+  parameters: [],
+  result: Nat,
+  body: 2369
+}
+
+definition{
+  name: closed,
+  parameters: [],
+  result: Nat,
+  body: 1476
+}
+
+definition{
+  name: active,
+  parameters: [],
+  result: Nat,
+  body: 412
+}
+
+definition{
+  name: expired,
+  parameters: [],
+  result: Nat,
+  body: 272
+}
+
+definition{
+  name: rejected,
+  parameters: [],
+  result: Nat,
+  body: 209
+}
+
+definition{
+  name: neverRan,
+  parameters: [],
+  result: Nat,
+  body: 481
+}
+
+definition{
+  name: withHash,
+  parameters: [],
+  result: Nat,
+  body: 2366
+}
+
+definition{
+  name: pullFailed,
+  parameters: [],
+  result: Nat,
+  body: 115
+}
+
+definition{
+  name: invalidManifest,
+  parameters: [],
+  result: Nat,
+  body: 20
+}
+
+definition{
+  name: imageNotAllowed,
+  parameters: [],
+  result: Nat,
+  body: 1
+}
+
+definition{
+  name: knowableBefore,
+  parameters: [],
+  result: Nat,
+  body: 136
+}
+
+definition{
+  name: largestTenant,
+  parameters: [],
+  result: Nat,
+  body: 2334
+}
+
+
+definition{
+  name: breaksStatesSum,
+  parameters: [unused : Nat],
+  result: Bool,
+  body: (not ((((closed) + (active)) + ((expired) + (rejected))) =? (leases)))
+}
+
+theorem{
+  name: states_account_for_every_lease,
+  parameters: [unused : Nat],
+  statement: ((breaksStatesSum unused) = false),
+  proof: linear_arithmetic{
+    definitions: [active, breaksStatesSum, closed, expired, leases, rejected]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksNeverRan,
+  parameters: [unused : Nat],
+  result: Bool,
+  body: ((not (((expired) + (rejected)) =? (neverRan))) || ((not ((prim multiply 203 (leases) : Nat) <=? (prim multiply 1000 (neverRan) : Nat))) || (not ((prim multiply 1000 (neverRan) : Nat) <? (prim multiply 204 (leases) : Nat)))))
+}
+
+theorem{
+  name: one_lease_in_five_never_ran,
+  parameters: [unused : Nat],
+  statement: ((breaksNeverRan unused) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksNeverRan, expired, leases, neverRan, rejected]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksHashShare,
+  parameters: [unused : Nat],
+  result: Bool,
+  body: ((not (((withHash) + 3) =? (leases))) || (not ((prim multiply 998 (leases) : Nat) <? (prim multiply 1000 (withHash) : Nat))))
+}
+
+theorem{
+  name: nearly_every_lease_carries_a_hash,
+  parameters: [unused : Nat],
+  statement: ((breaksHashShare unused) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksHashShare, leases, withHash]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksKnowable,
+  parameters: [unused : Nat],
+  result: Bool,
+  body: ((not ((((pullFailed) + (invalidManifest)) + (imageNotAllowed)) =? (knowableBefore))) || (not ((knowableBefore) <=? (rejected))))
+}
+
+theorem{
+  name: knowable_failures_are_bounded,
+  parameters: [unused : Nat],
+  statement: ((breaksKnowable unused) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksKnowable, imageNotAllowed, invalidManifest, knowableBefore, pullFailed, rejected]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksConcentration,
+  parameters: [unused : Nat],
+  result: Bool,
+  body: ((not ((prim multiply 985 (leases) : Nat) <? (prim multiply 1000 (largestTenant) : Nat))) || (not ((largestTenant) <=? (leases))))
+}
+
+theorem{
+  name: one_tenant_wrote_most_leases,
+  parameters: [unused : Nat],
+  statement: ((breaksConcentration unused) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksConcentration, largestTenant, leases]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksBareTag,
+  parameters: [one : Nat, two : Nat, three : Nat, five : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  result: Bool,
+  body: ((not (class =? 1)) && ((App::verdict one two three (App::imageFour class sameDigest sameName) five) =? 0))
+}
+
+theorem{
+  name: a_bare_tag_never_passes,
+  parameters: [one : Nat, two : Nat, three : Nat, five : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  statement: ((breaksBareTag one two three five class sameDigest sameName) = false),
+  proof: linear_arithmetic{
+    definitions: [App::greater, App::imageFour, App::outcomeEqual, App::verdict, breaksBareTag]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+
+definition{
+  name: breaksAbsentLease,
+  parameters: [one : Nat, two : Nat, four : Nat, five : Nat, update : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  result: Bool,
+  body: ((App::verdict one two (App::checkThree 404 update sameHash sameTenant sameProvider) four five) =? 0)
+}
+
+theorem{
+  name: an_absent_lease_never_passes,
+  parameters: [one : Nat, two : Nat, four : Nat, five : Nat, update : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  statement: ((breaksAbsentLease one two four five update sameHash sameTenant sameProvider) = false),
+  proof: linear_arithmetic{
+    definitions: [App::checkThree, App::greater, App::outcomeEqual, App::verdict, breaksAbsentLease]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

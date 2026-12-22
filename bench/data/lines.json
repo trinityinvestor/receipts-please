@@ -1,0 +1,224 @@
+[
+ {
+  "name": "library/nginx:1.25",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/nginx:1.25",
+    "reference": "docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "statedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "status": 200,
+    "observedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "storedAs": "b819763ad04e6ad141d6cc6b521133579b6e5129dea6b39b3e8f6ce0d33163d2"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\"}",
+  "receipt": "receipt/1\n3fe466bc1452aebeeb117462c8388e65fd350756c9bb3f04e03893e4e2845546\n8a3000f6d04135e5fb455df034479f3bd46daa5439c81b60081c0068db2a73b7\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\n",
+  "line": "r1e7d54386ea4a83ea12b86bb1e40e5b73c6a6d0217fab2b6d792868be2157ea3ae7d54386ea4a83ea12b86bb1e40e5b73c6a6d0217fab2b6d792868be2157ea3a3fe466bc1452aebeeb117462c8388e65fd350756c9bb3f04e03893e4e28455463fe466bc1452aebeeb117462c8388e65fd350756c9bb3f04e03893e4e28455468a3000f6d04135e5fb455df034479f3bd46daa5439c81b60081c0068db2a73b78a3000f6d04135e5fb455df034479f3bd46daa5439c81b60081c0068db2a73b72003fe466bc1452aebeeb117462c8388e65fd350756c9bb3f04e03893e4e2845546manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c200a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c"
+ },
+ {
+  "name": "library/redis:8.4",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/redis:8.4",
+    "reference": "docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "statedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "status": 200,
+    "observedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "storedAs": "e7a8fe458091cfd9668d280145fd7ee11b7c91aadb85176fdcd7c77e1249c701"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\"}",
+  "receipt": "receipt/1\n2fb07641acc59bd84fc7d346e0be684ac43cfb19b1f3f0aa9d889d8102aaa898\nf3453f2e06cb0fdcbd95d331ef3a7f55e8dd5bca041f379e5ec3e85194e6ba2a\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6 e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\n",
+  "line": "r13494dbcf13bc6d574a1a3d796404dd859fc77b7f07352b20baa9daab0965a4943494dbcf13bc6d574a1a3d796404dd859fc77b7f07352b20baa9daab0965a4942fb07641acc59bd84fc7d346e0be684ac43cfb19b1f3f0aa9d889d8102aaa8982fb07641acc59bd84fc7d346e0be684ac43cfb19b1f3f0aa9d889d8102aaa898f3453f2e06cb0fdcbd95d331ef3a7f55e8dd5bca041f379e5ec3e85194e6ba2af3453f2e06cb0fdcbd95d331ef3a7f55e8dd5bca041f379e5ec3e85194e6ba2a2002fb07641acc59bd84fc7d346e0be684ac43cfb19b1f3f0aa9d889d8102aaa898manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6200e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6"
+ },
+ {
+  "name": "library/nginx:latest",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/nginx:latest",
+    "reference": "docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "statedDigest": "d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "status": 200,
+    "observedDigest": "d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "storedAs": "3e01841f3da8e5e1a7e431148180894834b44c53b6c0f7913813dcd64b78db4b"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7\"}",
+  "receipt": "receipt/1\n89c9703e8a88923b40881ed29adb885b45e9f3a81cc92c9e3d9c2e9e81503c37\n783b7ec30097760f57a8caadb87bf0937af834de8f22d334c20649fe19468cb2\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7 d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7\n",
+  "line": "r1c2b7be32b8bd9ae09605d340a075bafd676415522120ac74fb8b81861edd1eb4c2b7be32b8bd9ae09605d340a075bafd676415522120ac74fb8b81861edd1eb489c9703e8a88923b40881ed29adb885b45e9f3a81cc92c9e3d9c2e9e81503c3789c9703e8a88923b40881ed29adb885b45e9f3a81cc92c9e3d9c2e9e81503c37783b7ec30097760f57a8caadb87bf0937af834de8f22d334c20649fe19468cb2783b7ec30097760f57a8caadb87bf0937af834de8f22d334c20649fe19468cb220089c9703e8a88923b40881ed29adb885b45e9f3a81cc92c9e3d9c2e9e81503c37manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7                                                                                                         docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7                                                                                                         d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7200d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7"
+ },
+ {
+  "name": "library/postgres:16",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/postgres:16",
+    "reference": "docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "statedDigest": "ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "status": 200,
+    "observedDigest": "ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "storedAs": "d034dd969dad423da6cb71d06a55667ee7fc03922fbb578e10cc851a455030e6"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea\"}",
+  "receipt": "receipt/1\n1090b717a9c65c23b9d4d74797e5776ee2b966ed4de7832272c24855a5e4e129\nec9571707a03b73bced9b9cc105ac30cef04e7ad70600aa1259186c37a1f3b44\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea\n",
+  "line": "r100cd01f0bc4fada7bf672f46d198d3cdfff5f234b3f1ac1e24fe0b08f218152300cd01f0bc4fada7bf672f46d198d3cdfff5f234b3f1ac1e24fe0b08f21815231090b717a9c65c23b9d4d74797e5776ee2b966ed4de7832272c24855a5e4e1291090b717a9c65c23b9d4d74797e5776ee2b966ed4de7832272c24855a5e4e129ec9571707a03b73bced9b9cc105ac30cef04e7ad70600aa1259186c37a1f3b44ec9571707a03b73bced9b9cc105ac30cef04e7ad70600aa1259186c37a1f3b442001090b717a9c65c23b9d4d74797e5776ee2b966ed4de7832272c24855a5e4e129manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea                                                                                                      docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea                                                                                                      ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea200ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea"
+ },
+ {
+  "name": "library/node:22-alpine",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/node:22-alpine",
+    "reference": "docker.io/library/node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+    "statedDigest": "83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+    "status": 200,
+    "observedDigest": "83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+    "storedAs": "500aadc15495f8307c8304a7f99aefc15005b044c341d7668ce33a01e95d9ede"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400\"}",
+  "receipt": "receipt/1\nca96a45fbbb2cf3398717090c0c0a4a0a89b31955ff50e88e62ab2922884bdb8\n4c6b6ee9c33ad1243469b2e74d4531e249d67416968039bc4d3becc30eabab47\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400\n",
+  "line": "r1bf02fff22891050a0c1d47ae02193d5fd3fd02ec808608c8a3363ee1ed01d5c6bf02fff22891050a0c1d47ae02193d5fd3fd02ec808608c8a3363ee1ed01d5c6ca96a45fbbb2cf3398717090c0c0a4a0a89b31955ff50e88e62ab2922884bdb8ca96a45fbbb2cf3398717090c0c0a4a0a89b31955ff50e88e62ab2922884bdb84c6b6ee9c33ad1243469b2e74d4531e249d67416968039bc4d3becc30eabab474c6b6ee9c33ad1243469b2e74d4531e249d67416968039bc4d3becc30eabab47200ca96a45fbbb2cf3398717090c0c0a4a0a89b31955ff50e88e62ab2922884bdb8manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400                                                                                                          docker.io/library/node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400                                                                                                          83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd49640020083d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400"
+ },
+ {
+  "name": "library/python:3.12-slim",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/python:3.12-slim",
+    "reference": "docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "statedDigest": "d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "status": 200,
+    "observedDigest": "d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "storedAs": "f15ed76dcac99a00d8243f60b81c4760732b06d7634f076ddbabbda9fd4aa756"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14\"}",
+  "receipt": "receipt/1\n0c66b3d7c4156b40ff176f26d4a61de924887c8f4ac2e5e4e3a5a561281f13d8\nb07b5641b6f3fb2839da275298a3efa071f16ac1c9f7783aa763afdaadfd2649\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14\n",
+  "line": "r11fc7168539887c91e1a4ed04cd08f69fe244b6ad20e626cd08e37731a396ec361fc7168539887c91e1a4ed04cd08f69fe244b6ad20e626cd08e37731a396ec360c66b3d7c4156b40ff176f26d4a61de924887c8f4ac2e5e4e3a5a561281f13d80c66b3d7c4156b40ff176f26d4a61de924887c8f4ac2e5e4e3a5a561281f13d8b07b5641b6f3fb2839da275298a3efa071f16ac1c9f7783aa763afdaadfd2649b07b5641b6f3fb2839da275298a3efa071f16ac1c9f7783aa763afdaadfd26492000c66b3d7c4156b40ff176f26d4a61de924887c8f4ac2e5e4e3a5a561281f13d8manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14                                                                                                        docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14                                                                                                        d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14200d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14"
+ },
+ {
+  "name": "ollama/ollama:latest",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "ollama/ollama:latest",
+    "reference": "docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+    "statedDigest": "d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+    "status": 200,
+    "observedDigest": "d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+    "storedAs": "db5722135200e969bcdac0361fc239902a4818341daf692f0710503ea89a2eaa"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d\"}",
+  "receipt": "receipt/1\ndc1174d85a5dcaeb80cda059b90cd42242bd158544324962faed11373a0f68e2\n49e2d9dd6a8b2792d8e62d74638aa803108311aa3f0cf1819d66ee540b5ea79e\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d\n",
+  "line": "r1d5d4ab2741cd8f019971d2b8d8d4a19921192bb31c8bc1ccb9ba737e963a18a7d5d4ab2741cd8f019971d2b8d8d4a19921192bb31c8bc1ccb9ba737e963a18a7dc1174d85a5dcaeb80cda059b90cd42242bd158544324962faed11373a0f68e2dc1174d85a5dcaeb80cda059b90cd42242bd158544324962faed11373a0f68e249e2d9dd6a8b2792d8e62d74638aa803108311aa3f0cf1819d66ee540b5ea79e49e2d9dd6a8b2792d8e62d74638aa803108311aa3f0cf1819d66ee540b5ea79e200dc1174d85a5dcaeb80cda059b90cd42242bd158544324962faed11373a0f68e2manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d                                                                                                         docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d                                                                                                         d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d200d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d"
+ },
+ {
+  "name": "open-webui/open-webui:main",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "open-webui/open-webui:main",
+    "reference": "ghcr.io/open-webui/open-webui@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
+    "statedDigest": "f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
+    "status": 200,
+    "observedDigest": "f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
+    "storedAs": "401a0817fb2b014cf71cce6351b382a1d2c9f8e6b3841648bcd98c6e558a64cb"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"image\":\"ghcr.io/open-webui/open-webui@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6\"}",
+  "receipt": "receipt/1\n354febd5912eae48ef68102093607d4fb82c6fcd978bd0e473fe2c36b3c11495\n26c30f27eba047527fc9f6f4747dd3ca0ada7e687b4e74953de06a22841b5746\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\nghcr.io/open-webui/open-webui@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6 f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6\n",
+  "line": "r1c9c23088f00c61b1f63ade21ac27e06f2e244ab8b7ebe97f1d595a600b37e453c9c23088f00c61b1f63ade21ac27e06f2e244ab8b7ebe97f1d595a600b37e453354febd5912eae48ef68102093607d4fb82c6fcd978bd0e473fe2c36b3c11495354febd5912eae48ef68102093607d4fb82c6fcd978bd0e473fe2c36b3c1149526c30f27eba047527fc9f6f4747dd3ca0ada7e687b4e74953de06a22841b574626c30f27eba047527fc9f6f4747dd3ca0ada7e687b4e74953de06a22841b5746200354febd5912eae48ef68102093607d4fb82c6fcd978bd0e473fe2c36b3c11495manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000001ghcr.io/open-webui/open-webui@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6                                                                                                   ghcr.io/open-webui/open-webui@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6                                                                                                   f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6200f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6"
+ },
+ {
+  "name": "library/nginx:1.25 + library/redis:8.4",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/nginx:1.25",
+    "reference": "docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "statedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "status": 200,
+    "observedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "storedAs": "b819763ad04e6ad141d6cc6b521133579b6e5129dea6b39b3e8f6ce0d33163d2"
+   },
+   {
+    "name": "library/redis:8.4",
+    "reference": "docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "statedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "status": 200,
+    "observedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "storedAs": "e7a8fe458091cfd9668d280145fd7ee11b7c91aadb85176fdcd7c77e1249c701"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"services\":{\"service1\":{\"image\":\"docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\"},\"service2\":{\"image\":\"docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\"}}}",
+  "receipt": "receipt/1\na85030fe5d874e33a3cba6c6be51cf4c9bb133277b6b34fbbf4f4c1a1f72a452\nc65cdb6997c7ea2ec0eedf50a1076ee2a13fa5ae1086ebd5dda08712cf8c782d\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\ndocker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6 e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\n",
+  "line": "r1c9e93a3cc99f080ba72dfd6a169620a5b00be56e6a78961de3d8309d1421d5e2c9e93a3cc99f080ba72dfd6a169620a5b00be56e6a78961de3d8309d1421d5e2a85030fe5d874e33a3cba6c6be51cf4c9bb133277b6b34fbbf4f4c1a1f72a452a85030fe5d874e33a3cba6c6be51cf4c9bb133277b6b34fbbf4f4c1a1f72a452c65cdb6997c7ea2ec0eedf50a1076ee2a13fa5ae1086ebd5dda08712cf8c782dc65cdb6997c7ea2ec0eedf50a1076ee2a13fa5ae1086ebd5dda08712cf8c782d200a85030fe5d874e33a3cba6c6be51cf4c9bb133277b6b34fbbf4f4c1a1f72a452manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000002docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c200a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059cdocker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6200e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6"
+ },
+ {
+  "name": "library/nginx:1.25 + library/redis:8.4 + library/nginx:latest + library/postgres:16",
+  "leaseHalf": "synthetic: tenant and provider are a real lease's, but no real lease commits to this manifest",
+  "images": [
+   {
+    "name": "library/nginx:1.25",
+    "reference": "docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "statedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "status": 200,
+    "observedDigest": "a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+    "storedAs": "b819763ad04e6ad141d6cc6b521133579b6e5129dea6b39b3e8f6ce0d33163d2"
+   },
+   {
+    "name": "library/redis:8.4",
+    "reference": "docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "statedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "status": 200,
+    "observedDigest": "e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+    "storedAs": "e7a8fe458091cfd9668d280145fd7ee11b7c91aadb85176fdcd7c77e1249c701"
+   },
+   {
+    "name": "library/nginx:latest",
+    "reference": "docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "statedDigest": "d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "status": 200,
+    "observedDigest": "d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "storedAs": "3e01841f3da8e5e1a7e431148180894834b44c53b6c0f7913813dcd64b78db4b"
+   },
+   {
+    "name": "library/postgres:16",
+    "reference": "docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "statedDigest": "ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "status": 200,
+    "observedDigest": "ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "storedAs": "d034dd969dad423da6cb71d06a55667ee7fc03922fbb578e10cc851a455030e6"
+   }
+  ],
+  "tenant": "manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l",
+  "provider": "019e6a0d-e141-7000-9e79-e94ac1bd333e",
+  "manifest": "{\"services\":{\"service1\":{\"image\":\"docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\"},\"service2\":{\"image\":\"docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\"},\"service3\":{\"image\":\"docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7\"},\"service4\":{\"image\":\"docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea\"}}}",
+  "receipt": "receipt/1\nf16f019ee1a1ab4cd646995a0328f8bb7a5e3892cd0bd3a028f8747897bfa2a7\ned4793b8fce7f563ecfce89f4b8a01b2a95ce6033ab687bcdaa4d1880fcd780f\nmanifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l\n019e6a0d-e141-7000-9e79-e94ac1bd333e\n0000000000000000000000000000000000000000000000000000000000000000\ndocker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c\ndocker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6 e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6\ndocker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7 d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7\ndocker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea\n",
+  "line": "r1c1f6ffc9861343121cf0ba3b94649db1c95e573ba9331cb87f89807dc6da20abc1f6ffc9861343121cf0ba3b94649db1c95e573ba9331cb87f89807dc6da20abf16f019ee1a1ab4cd646995a0328f8bb7a5e3892cd0bd3a028f8747897bfa2a7f16f019ee1a1ab4cd646995a0328f8bb7a5e3892cd0bd3a028f8747897bfa2a7ed4793b8fce7f563ecfce89f4b8a01b2a95ce6033ab687bcdaa4d1880fcd780fed4793b8fce7f563ecfce89f4b8a01b2a95ce6033ab687bcdaa4d1880fcd780f200f16f019ee1a1ab4cd646995a0328f8bb7a5e3892cd0bd3a028f8747897bfa2a7manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................manifest1qt9mc4svrj9xryfx5ru0szs3srmn8hu2uadt3l.................................019e6a0d-e141-7000-9e79-e94ac1bd333e............................019e6a0d-e141-7000-9e79-e94ac1bd333e............................00000000000000000000000000000000000000000000000000000000000000004docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         docker.io/library/nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c                                                                                                         a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c200a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059cdocker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         docker.io/library/redis@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6                                                                                                         e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6200e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7                                                                                                         docker.io/library/nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7                                                                                                         d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7200d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea                                                                                                      docker.io/library/postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea                                                                                                      ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea200ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea"
+ }
+]

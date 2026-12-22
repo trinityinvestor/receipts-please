@@ -1,0 +1,94 @@
+# model/ids.toml --- the conformance ID register.
+#
+# Every ID this repository claims, in one place. `CONFORMANCE.md` is generated
+# from this file by `prism-code build`.
+#
+# `level` is the honesty level (R2):
+#   some-true  a fact reproduced from an authority; not established here
+#   build      constructed here and proved by Lean's kernel
+#   open       measured and reported, never asserted
+#
+# Every theorem here is over outcome numbers (0 pass, 1 cannot check, 2 fail).
+# None covers the byte comparisons that produce those numbers, and none covers
+# the hashes the shell reports: those are open rows in `model/ledger.toml`.
+
+spec = "template/2"
+
+[[id]]
+id = "RCP-01"
+level = "build"
+suite = "app"
+statement = "The verdict is pass exactly when each of the five checks is pass, is always one of three outcomes, and does not depend on the order of the checks"
+theorems = ["App.pass_needs_every_check", "App.every_pass_passes", "App.verdict_is_one_of_three", "App.verdict_ignores_order"]
+
+[[id]]
+id = "RCP-02"
+level = "build"
+suite = "app"
+statement = "Any check that fails makes the verdict fail, whatever the other checks say"
+theorems = ["App.any_fail_fails"]
+
+[[id]]
+id = "RCP-03"
+level = "build"
+suite = "app"
+statement = "An image reference read as a bare tag fails check four, and a verdict carrying it is never pass"
+theorems = ["App.bare_class_fails_check_four"]
+
+[[id]]
+id = "RCP-04"
+level = "build"
+suite = "app"
+statement = "Two image outcomes combine to pass only when both are pass"
+theorems = ["App.combine_passes_only_both"]
+
+[[id]]
+id = "RCP-05"
+level = "build"
+suite = "app"
+statement = "A receipt that names a previous receipt never passes the lease check"
+theorems = ["App.update_never_passes_lease_hash"]
+
+[[id]]
+id = "RCP-06"
+level = "build"
+suite = "app"
+statement = "The answer names one of the five checks, and that check carries the verdict's outcome"
+theorems = ["App.named_check_is_one_to_five", "App.named_check_carries_the_verdict"]
+
+[[id]]
+id = "RCP-07"
+level = "build"
+suite = "app"
+statement = "A line whose length is not one of the four legal lengths is refused"
+theorems = ["App.refuses_other_lengths"]
+failure = "invalid request"
+negative = "RCP-07"
+
+[[id]]
+id = "RCP-08"
+level = "build"
+suite = "app"
+statement = "The lease check fails when the chain says the lease is absent, never passes when the chain did not answer 200, and passes when the chain answered 200 and hash, tenant and provider all match on a first receipt"
+theorems = ["App.lease_check_follows_the_chain"]
+
+[[id]]
+id = "RCP-09"
+level = "build"
+suite = "app"
+statement = "An image the registry did not return is cannot check, a returned image whose bytes match passes, a pinned reference passes check four only when its digest is the one stated, and an image whose name differs from the one stated never passes"
+theorems = ["App.image_checks_follow_the_registry", "App.changed_name_never_passes"]
+
+[[id]]
+id = "RCP-10"
+level = "build"
+suite = "app"
+statement = "The proposal's counts from Manifest's chain add up: the four states account for every lease, 481 never ran (over 203 in a thousand), all but three carry a hash, at most 136 failed for a reason knowable beforehand, and one tenant wrote over 985 in a thousand. The arithmetic is proved; the counts are measurements"
+theorems = ["Proposal.states_account_for_every_lease", "Proposal.one_lease_in_five_never_ran", "Proposal.nearly_every_lease_carries_a_hash", "Proposal.knowable_failures_are_bounded", "Proposal.one_tenant_wrote_most_leases"]
+
+[[id]]
+id = "RCP-11"
+level = "build"
+suite = "app"
+statement = "For every input, a deployment naming an image by a bare tag never passes, and a lease the chain says is absent never passes"
+theorems = ["Proposal.a_bare_tag_never_passes", "Proposal.an_absent_lease_never_passes"]

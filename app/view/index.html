@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deploy receipt for the Manifest Network</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="prism.css">
+  <script src="prism-ui.js"></script>
+  <script type="module" src="prism.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div data-slot="app">
+    <header data-slot="toolbar">
+      <div data-slot="brand" class="min-w-0">
+        <span data-slot="brand-mark" id="mark" aria-hidden="true"><span data-slot="icon" data-icon="shield-check"></span></span>
+        <span data-slot="brand-name" class="truncate">Deploy receipt</span>
+      </div>
+    </header>
+
+    <main data-slot="page" class="grid gap-10 py-8">
+      <section data-slot="hero">
+        <h1>Every workload, yours to verify.</h1>
+        <p>Verification, not trust. Everything is a self-verifying object, addressed by its hash. Manifest is one object short. Here it is, running. Try to fool it.</p>
+        <p class="text-sm text-muted-foreground">Lease, tenant and provider below are real, read from mainnet at block 10,065,978 on 22 December 2026. The manifest and its image are our example.</p>
+      </section>
+
+      <section data-slot="card" id="try" aria-labelledby="verdict-title">
+        <div data-slot="card-header">
+          <h2 data-slot="card-title" id="verdict-title">Deploy receipt: nginx, pinned by digest</h2>
+          <p data-slot="card-description" id="verdict-why" aria-live="polite">Asking the proved rules.</p>
+          <div data-slot="card-action"><span data-slot="badge" id="verdict" role="status">…</span></div>
+        </div>
+        <div data-slot="card-content" class="grid gap-4">
+          <table data-slot="table">
+            <caption class="sr-only">Five checks: what the receipt states and what was found</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">Receipt states</th><th scope="col">Found (edit me)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="flex flex-wrap gap-2">
+            <button data-slot="button" data-variant="outline" data-size="sm" type="button" data-case="tag">Use a tag</button>
+            <button data-slot="button" data-variant="outline" data-size="sm" type="button" data-case="name">Pull another image</button>
+            <button data-slot="button" data-variant="outline" data-size="sm" type="button" data-case="lease">Lease not on chain</button>
+            <button data-slot="button" data-variant="outline" data-size="sm" type="button" data-case="registry">Registry down</button>
+            <button data-slot="button" data-variant="ghost" data-size="sm" type="button" data-case="reset">Reset</button>
+          </div>
+        </div>
+        <div data-slot="card-footer" class="flex flex-wrap items-center gap-4">
+          <button data-slot="button" type="button" id="all">Change every byte</button>
+          <progress data-slot="progress" id="bar" value="0" max="1" aria-label="Bytes tried" hidden></progress>
+          <p class="text-sm text-muted-foreground" id="tally" aria-live="polite">1,337 bytes, one at a time.</p>
+        </div>
+      </section>
+
+      <section class="grid gap-4" aria-labelledby="today">
+        <header data-slot="page-header">
+          <h2 id="today">Manifest today</h2>
+          <p>Every mainnet lease, block 10,065,978, 22 December 2026. One tenant wrote 98.5% of them.</p>
+        </header>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div data-slot="stat" data-tone="success"><p data-slot="stat-label">Leases that carry a manifest hash</p><p data-slot="stat-value">2,366 of 2,369</p></div>
+          <div data-slot="stat" data-tone="destructive"><p data-slot="stat-label">Leases that never ran</p><p data-slot="stat-value">481</p></div>
+          <div data-slot="stat"><p data-slot="stat-label">Today: a bad image is known after the lease is made (median of 115 leases rejected for a failed pull)</p><p data-slot="stat-value">about 16 s after</p></div>
+          <div data-slot="stat" data-tone="brand"><p data-slot="stat-label">With a digest in the receipt: checked before the lease is made (median of 8 public images, from one computer)</p><p data-slot="stat-value">about 0.4 s before</p></div>
+        </div>
+        <p class="text-muted-foreground">Known before the lease, not after it. A pull can still fail for other reasons.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <button data-slot="button" data-variant="outline" type="button" id="every">Judge every mainnet lease</button>
+          <progress data-slot="progress" id="every-bar" value="0" max="1" aria-label="Leases judged" hidden></progress>
+          <p class="text-sm text-muted-foreground" id="every-tally" aria-live="polite">All 2,366, here in your browser.</p>
+        </div>
+        <p class="text-sm text-muted-foreground">This shows how quickly the rules run, not that Manifest's leases pass: each line carries a lease's real hash, tenant and provider, and the same nginx image as above. On one thread of our computer all 2,366 took 188 ms. Looking each answer up by its hash first was slightly slower (204 ms), because only 2% of today's lines repeat; it would pay above about one repeat in 18. What a hash does give: a digest checked once need never be checked again (an aim, until measured on real manifests), and anyone can re-check a receipt without trusting the sender.</p>
+        <p class="text-muted-foreground">The hash is there. But the manifest is off-chain, it names images by tag, and an update breaks the match. The receipt closes all three.</p>
+      </section>
+
+      <section class="grid gap-4" aria-labelledby="differs">
+        <header data-slot="page-header">
+          <h2 id="differs">Not another hash</h2>
+          <p>Each of these names one thing. None says whether they agree. The receipt ties them together, and the rules that judge it are verifiable too.</p>
+        </header>
+        <table data-slot="table">
+          <caption class="sr-only">Familiar content hashes and what each leaves open</caption>
+          <thead><tr><th scope="col">Hash</th><th scope="col">Names</th><th scope="col">Leaves open</th></tr></thead>
+          <tbody>
+            <tr><td>OCI digest</td><td>One image</td><td>Which image the deployment asked for</td></tr>
+            <tr><td>IPFS CID</td><td>A file's blocks</td><td>Whether it is the right file</td></tr>
+            <tr><td>Git commit</td><td>A tree</td><td>What was deployed from it</td></tr>
+            <tr><td>Lease hash</td><td>The manifest</td><td>Images, updates, anyone outside</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="grid gap-4 md:grid-cols-2" id="limits" aria-label="What is proved and what is not">
+        <div data-slot="alert" data-variant="success" role="note">
+          <p data-slot="alert-title">Proved</p>
+          <p data-slot="alert-description">Sixteen rules, verified by machine, not by us: each is a theorem Lean's kernel accepted. 22,294 changed inputs tried, none passed. This page opened only because its bytes match the hash in its link.</p>
+        </div>
+        <div data-slot="alert" role="note">
+          <p data-slot="alert-title">Not shown</p>
+          <p data-slot="alert-description">That every failed pull would be caught. That a provider ran these bytes: that takes one field from the provider, the digest it pulled. No real lease commits to this manifest; we have not deployed on Manifest. Hashes are computed outside the rules. One tool, one computer. This page is authored, not proved.</p>
+        </div>
+      </section>
+
+      <p class="text-sm text-muted-foreground">Built on open work from the <a data-slot="button" data-variant="link" href="https://uor.foundation" rel="noopener">UOR Foundation</a></p>
+    </main>
+  </div>
+</body>
+</html>

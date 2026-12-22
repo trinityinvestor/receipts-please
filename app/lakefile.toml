@@ -1,0 +1,6 @@
+name = "PrismManifestReceipt"
+version = "0.1.0"
+defaultTargets = ["PrismManifestReceipt"]
+
+[[lean_lib]]
+name = "PrismManifestReceipt"

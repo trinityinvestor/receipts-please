@@ -1,0 +1,387 @@
+{
+ "at": "2026-12-22T14:02:27.404Z",
+ "machine": {
+  "cpu": "AMD RYZEN AI MAX 390 w/ Radeon 8050S           ",
+  "cores": 24,
+  "memoryMB": 28312,
+  "os": "Windows_NT 10.0.26300",
+  "node": "v22.21.0"
+ },
+ "holo": "app/.prism/build/manifest-receipt.holo",
+ "holoBlake3": "909fa8c860119f70463121b8c6d6602793cb9a9f843ef1cd9fa4579d2a162e17",
+ "cases": [
+  {
+   "name": "library/nginx:1.25",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 107,
+    "answers": {
+     "fail 2": 107
+    }
+   },
+   "receiptFlips": {
+    "tried": 451,
+    "answers": {
+     "fail 1": 451
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/redis:8.4",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 107,
+    "answers": {
+     "fail 2": 107
+    }
+   },
+   "receiptFlips": {
+    "tried": 451,
+    "answers": {
+     "fail 1": 451
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/nginx:latest",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 107,
+    "answers": {
+     "fail 2": 107
+    }
+   },
+   "receiptFlips": {
+    "tried": 451,
+    "answers": {
+     "fail 1": 451
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/postgres:16",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 110,
+    "answers": {
+     "fail 2": 110
+    }
+   },
+   "receiptFlips": {
+    "tried": 454,
+    "answers": {
+     "fail 1": 454
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/node:22-alpine",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 106,
+    "answers": {
+     "fail 2": 106
+    }
+   },
+   "receiptFlips": {
+    "tried": 450,
+    "answers": {
+     "fail 1": 450
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/python:3.12-slim",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 108,
+    "answers": {
+     "fail 2": 108
+    }
+   },
+   "receiptFlips": {
+    "tried": 452,
+    "answers": {
+     "fail 1": 452
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "ollama/ollama:latest",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 107,
+    "answers": {
+     "fail 2": 107
+    }
+   },
+   "receiptFlips": {
+    "tried": 451,
+    "answers": {
+     "fail 1": 451
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "open-webui/open-webui:main",
+   "lineBytes": 1337,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1337,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 464,
+     "cannot check 5": 3,
+     "fail 5": 64
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 113,
+    "answers": {
+     "fail 2": 113
+    }
+   },
+   "receiptFlips": {
+    "tried": 457,
+    "answers": {
+     "fail 1": 457
+    }
+   },
+   "bareTag": {
+    "tried": 1,
+    "answers": {
+     "fail 4": 1
+    }
+   }
+  },
+  {
+   "name": "library/nginx:1.25 + library/redis:8.4",
+   "lineBytes": 1868,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 1868,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 928,
+     "cannot check 5": 6,
+     "fail 5": 128
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 252,
+    "answers": {
+     "fail 2": 252
+    }
+   },
+   "receiptFlips": {
+    "tried": 612,
+    "answers": {
+     "fail 1": 612
+    }
+   },
+   "bareTag": {
+    "tried": 2,
+    "answers": {
+     "fail 4": 2
+    }
+   }
+  },
+  {
+   "name": "library/nginx:1.25 + library/redis:8.4 + library/nginx:latest + library/postgres:16",
+   "lineBytes": 2930,
+   "untouched": "pass",
+   "lineFlips": {
+    "tried": 2930,
+    "answers": {
+     "invalid request": 3,
+     "fail 1": 128,
+     "fail 2": 256,
+     "cannot check 3": 67,
+     "fail 3": 352,
+     "fail 4": 1856,
+     "cannot check 5": 12,
+     "fail 5": 256
+    },
+    "stillPass": []
+   },
+   "manifestFlips": {
+    "tried": 493,
+    "answers": {
+     "fail 2": 493
+    }
+   },
+   "receiptFlips": {
+    "tried": 937,
+    "answers": {
+     "fail 1": 937
+    }
+   },
+   "bareTag": {
+    "tried": 4,
+    "answers": {
+     "fail 4": 4
+    }
+   }
+  }
+ ],
+ "dispatched": 22294,
+ "seconds": 4.5,
+ "perSecond": 4935
+}

@@ -1,0 +1,470 @@
+\begin{lexlean}{App}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+definition{
+  name: greater,
+  parameters: [left : Nat, right : Nat],
+  result: Nat,
+  body: (if (left <=? right) then right else left)
+}
+
+definition{
+  name: outcomeEqual,
+  parameters: [same : Nat],
+  result: Nat,
+  body: (if (same =? 1) then 0 else 2)
+}
+
+definition{
+  name: checkTwo,
+  parameters: [sameSha : Nat, sameKappa : Nat],
+  result: Nat,
+  body: (greater (outcomeEqual sameSha) (outcomeEqual sameKappa))
+}
+
+definition{
+  name: checkThree,
+  parameters: [status : Nat, update : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  result: Nat,
+  body: (if (status =? 200) then (greater (greater (outcomeEqual sameTenant) (outcomeEqual sameProvider)) (if (update =? 1) then 1 else (outcomeEqual sameHash))) else (if (status =? 404) then 2 else 1))
+}
+
+definition{
+  name: imageFour,
+  parameters: [class : Nat, sameDigest : Nat, sameName : Nat],
+  result: Nat,
+  body: (if (class =? 1) then (greater (outcomeEqual sameDigest) (outcomeEqual sameName)) else 2)
+}
+
+definition{
+  name: imageFive,
+  parameters: [status : Nat, sameObserved : Nat],
+  result: Nat,
+  body: (if (status =? 200) then (outcomeEqual sameObserved) else 1)
+}
+
+definition{
+  name: verdict,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Nat,
+  body: (greater one (greater two (greater three (greater four five))))
+}
+
+definition{
+  name: named,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Nat,
+  body: (if (one =? (verdict one two three four five)) then 1 else (if (two =? (verdict one two three four five)) then 2 else (if (three =? (verdict one two three four five)) then 3 else (if (four =? (verdict one two three four five)) then 4 else 5))))
+}
+
+definition{
+  name: legalLength,
+  parameters: [count : Nat],
+  result: Nat,
+  body: (if (count =? 1) then 1337 else (if (count =? 2) then 1868 else (if (count =? 3) then 2399 else (if (count =? 4) then 2930 else 0))))
+}
+
+definition{
+  name: accepts,
+  parameters: [length : Nat, count : Nat],
+  result: Bool,
+  body: ((0 <? (legalLength count)) && (length =? (legalLength count)))
+}
+
+definition{
+  name: byteOr,
+  parameters: [value : Bytes, offset : Nat],
+  result: Nat,
+  body: (match (Foundation.Bytes::byteAt value offset)
+    | Option.none => 0
+    | Option.some byte => (prim to_nat byte : Nat)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: part,
+  parameters: [value : Bytes, start : Nat, count : Nat],
+  result: Bytes,
+  body: (match (Foundation.Bytes::sliceBytes value start count)
+    | Option.none => 0x
+    | Option.some text => text),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: sameParts,
+  parameters: [value : Bytes, left : Nat, right : Nat, count : Nat],
+  result: Nat,
+  body: (if (prim equal (part value left count) (part value right count) : Bool) then 1 else 0),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: statusAt,
+  parameters: [value : Bytes, offset : Nat],
+  result: Nat,
+  body: ((prim multiply (prim subtract (byteOr value offset) 48 : Nat) 100 : Nat) + ((prim multiply (prim subtract (byteOr value (offset + 1)) 48 : Nat) 10 : Nat) + (prim subtract (byteOr value (offset + 2)) 48 : Nat)))
+}
+
+definition{
+  name: zeros,
+  parameters: [],
+  result: Bytes,
+  body: (prim utf8_encode "0000000000000000000000000000000000000000000000000000000000000000" : Bytes)
+}
+
+definition{
+  name: updateAt,
+  parameters: [value : Bytes],
+  result: Nat,
+  body: (if (prim equal (part value 741 64) (zeros) : Bool) then 0 else 1),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: findAt,
+  parameters: [value : Bytes, offset : Nat, fuel : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => offset
+    | Nat.succ rest => (if ((byteOr value offset) =? 64) then offset else (findAt value (offset + 1) rest))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: classAt,
+  parameters: [value : Bytes, base : Nat],
+  result: Nat,
+  body: (let at : Nat := (findAt value base 200); (if (((at + 72) <=? (base + 200)) && ((prim equal (part value (at + 1) 7) (prim utf8_encode "sha256:" : Bytes) : Bool) && (((at + 72) =? (base + 200)) || ((byteOr value (at + 72)) =? 32)))) then 1 else 0)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: imageFourAt,
+  parameters: [value : Bytes, base : Nat],
+  result: Nat,
+  body: (imageFour (classAt value base) (sameParts value ((findAt value base 200) + 8) (base + 400) 64) (sameParts value base (base + 200) 200)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: imageFiveAt,
+  parameters: [value : Bytes, base : Nat],
+  result: Nat,
+  body: (imageFive (statusAt value (base + 464)) (sameParts value (base + 400) (base + 467) 64)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: imagesFour,
+  parameters: [value : Bytes, base : Nat, count : Nat],
+  result: Nat,
+  body: (match count
+    | Nat.zero => 0
+    | Nat.succ rest => (greater (imageFourAt value base) (imagesFour value (base + 531) rest))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: count
+}
+
+definition{
+  name: imagesFive,
+  parameters: [value : Bytes, base : Nat, count : Nat],
+  result: Nat,
+  body: (match count
+    | Nat.zero => 0
+    | Nat.succ rest => (greater (imageFiveAt value base) (imagesFive value (base + 531) rest))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: count
+}
+
+definition{
+  name: digitText,
+  parameters: [check : Nat],
+  result: Bytes,
+  body: (if (check =? 1) then (prim utf8_encode "1" : Bytes) else (if (check =? 2) then (prim utf8_encode "2" : Bytes) else (if (check =? 3) then (prim utf8_encode "3" : Bytes) else (if (check =? 4) then (prim utf8_encode "4" : Bytes) else (prim utf8_encode "5" : Bytes)))))
+}
+
+definition{
+  name: answer,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bytes,
+  body: (if ((verdict one two three four five) =? 0) then (prim utf8_encode "pass" : Bytes) else (if ((verdict one two three four five) =? 1) then (prim append (prim utf8_encode "cannot check " : Bytes) (digitText (named one two three four five)) : Bytes) else (prim append (prim utf8_encode "fail " : Bytes) (digitText (named one two three four five)) : Bytes))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: judge,
+  parameters: [value : Bytes, count : Nat],
+  result: Bytes,
+  body: (answer (outcomeEqual (sameParts value 2 66 64)) (checkTwo (sameParts value 130 194 64) (sameParts value 258 322 64)) (checkThree (statusAt value 386) (updateAt value) (sameParts value 130 389 64) (sameParts value 453 533 80) (sameParts value 613 677 64)) (imagesFour value 806 count) (imagesFive value 806 count)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: countOf,
+  parameters: [value : Bytes],
+  result: Nat,
+  body: (prim subtract (byteOr value 805) 48 : Nat),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: dispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if ((accepts (Foundation.Bytes::byteLength value) (countOf value)) && (((byteOr value 0) =? 114) && ((byteOr value 1) =? 49))) then (judge value (countOf value)) else (prim utf8_encode "invalid request" : Bytes)),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksPass,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: (((verdict one two three four five) =? 0) && (not ((one =? 0) && ((two =? 0) && ((three =? 0) && ((four =? 0) && (five =? 0)))))))
+}
+
+theorem{
+  name: pass_needs_every_check,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksPass one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksPass, greater, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksRange,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: (((one <=? 2) && ((two <=? 2) && ((three <=? 2) && ((four <=? 2) && (five <=? 2))))) && (not ((verdict one two three four five) <=? 2)))
+}
+
+theorem{
+  name: verdict_is_one_of_three,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksRange one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksRange, greater, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksFail,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: ((((one <=? 2) && ((two <=? 2) && ((three <=? 2) && ((four <=? 2) && (five <=? 2))))) && ((one =? 2) || ((two =? 2) || ((three =? 2) || ((four =? 2) || (five =? 2)))))) && (not ((verdict one two three four five) =? 2)))
+}
+
+theorem{
+  name: any_fail_fails,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksFail one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksFail, greater, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksBare,
+  parameters: [sameDigest : Nat, sameName : Nat, one : Nat, two : Nat, three : Nat, five : Nat],
+  result: Bool,
+  body: ((not ((imageFour 0 sameDigest sameName) =? 2)) || ((verdict one two three (imageFour 0 sameDigest sameName) five) =? 0))
+}
+
+theorem{
+  name: bare_class_fails_check_four,
+  parameters: [sameDigest : Nat, sameName : Nat, one : Nat, two : Nat, three : Nat, five : Nat],
+  statement: ((breaksBare sameDigest sameName one two three five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksBare, greater, imageFour, outcomeEqual, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksCombine,
+  parameters: [left : Nat, right : Nat],
+  result: Bool,
+  body: (((greater left right) =? 0) && (not ((left =? 0) && (right =? 0))))
+}
+
+theorem{
+  name: combine_passes_only_both,
+  parameters: [left : Nat, right : Nat],
+  statement: ((breaksCombine left right) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksCombine, greater]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUpdate,
+  parameters: [status : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  result: Bool,
+  body: ((checkThree status 1 sameHash sameTenant sameProvider) =? 0)
+}
+
+theorem{
+  name: update_never_passes_lease_hash,
+  parameters: [status : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  statement: ((breaksUpdate status sameHash sameTenant sameProvider) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksUpdate, checkThree, greater, outcomeEqual]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksNamed,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: (not ((1 <=? (named one two three four five)) && ((named one two three four five) <=? 5)))
+}
+
+theorem{
+  name: named_check_is_one_to_five,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksNamed one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksNamed, greater, named, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksLength,
+  parameters: [length : Nat, count : Nat],
+  result: Bool,
+  body: ((accepts length count) && (not ((length =? 1337) || ((length =? 1868) || ((length =? 2399) || (length =? 2930))))))
+}
+
+theorem{
+  name: refuses_other_lengths,
+  parameters: [length : Nat, count : Nat],
+  statement: ((breaksLength length count) = false),
+  proof: linear_arithmetic{
+    definitions: [accepts, breaksLength, legalLength]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksEveryPass,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: (((one =? 0) && ((two =? 0) && ((three =? 0) && ((four =? 0) && (five =? 0))))) && (not ((verdict one two three four five) =? 0)))
+}
+
+theorem{
+  name: every_pass_passes,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksEveryPass one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksEveryPass, greater, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksOrder,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: (not ((verdict one two three four five) =? (verdict five four three two one)))
+}
+
+theorem{
+  name: verdict_ignores_order,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksOrder one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksOrder, greater, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksCarries,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  result: Bool,
+  body: ((((named one two three four five) =? 1) && (not (one =? (verdict one two three four five)))) || ((((named one two three four five) =? 2) && (not (two =? (verdict one two three four five)))) || ((((named one two three four five) =? 3) && (not (three =? (verdict one two three four five)))) || ((((named one two three four five) =? 4) && (not (four =? (verdict one two three four five)))) || (((named one two three four five) =? 5) && (not (five =? (verdict one two three four five))))))))
+}
+
+theorem{
+  name: named_check_carries_the_verdict,
+  parameters: [one : Nat, two : Nat, three : Nat, four : Nat, five : Nat],
+  statement: ((breaksCarries one two three four five) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksCarries, greater, named, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksLease,
+  parameters: [status : Nat, update : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  result: Bool,
+  body: (((status =? 404) && (not ((checkThree status update sameHash sameTenant sameProvider) =? 2))) || (((not (status =? 200)) && ((checkThree status update sameHash sameTenant sameProvider) =? 0)) || (((status =? 200) && ((update =? 0) && ((sameHash =? 1) && ((sameTenant =? 1) && (sameProvider =? 1))))) && (not ((checkThree status update sameHash sameTenant sameProvider) =? 0)))))
+}
+
+theorem{
+  name: lease_check_follows_the_chain,
+  parameters: [status : Nat, update : Nat, sameHash : Nat, sameTenant : Nat, sameProvider : Nat],
+  statement: ((breaksLease status update sameHash sameTenant sameProvider) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksLease, checkThree, greater, outcomeEqual]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksRegistry,
+  parameters: [status : Nat, sameObserved : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  result: Bool,
+  body: ((((not (status =? 200)) && (not ((imageFive status sameObserved) =? 1))) || (((status =? 200) && (sameObserved =? 1)) && (not ((imageFive status sameObserved) =? 0)))) || ((((class =? 1) && ((sameDigest =? 1) && (sameName =? 1))) && (not ((imageFour class sameDigest sameName) =? 0))) || (((class =? 1) && (not (sameDigest =? 1))) && (not ((imageFour class sameDigest sameName) =? 2)))))
+}
+
+theorem{
+  name: image_checks_follow_the_registry,
+  parameters: [status : Nat, sameObserved : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  statement: ((breaksRegistry status sameObserved class sameDigest sameName) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksRegistry, greater, imageFive, imageFour, outcomeEqual]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksName,
+  parameters: [one : Nat, two : Nat, three : Nat, five : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  result: Bool,
+  body: ((not (sameName =? 1)) && ((not ((imageFour class sameDigest sameName) =? 2)) || ((verdict one two three (imageFour class sameDigest sameName) five) =? 0)))
+}
+
+theorem{
+  name: changed_name_never_passes,
+  parameters: [one : Nat, two : Nat, three : Nat, five : Nat, class : Nat, sameDigest : Nat, sameName : Nat],
+  statement: ((breaksName one two three five class sameDigest sameName) = false),
+  proof: linear_arithmetic{
+    definitions: [breaksName, greater, imageFour, outcomeEqual, verdict]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: application,
+  parameters: [],
+  result: Foundation.View.Text.V1.Model::TextApplication,
+  body: (record Foundation.View.Text.V1.Model::TextApplication {profile := "prismpm/text-application/1", name := "manifest-receipt", cargoName := "prism-manifest-receipt", cargoVersion := "0.1.0", cargoDescription := "Judges one deploy receipt line: five checks, each pass, cannot check or fail, and one verdict.", cargoRepository := "", cargoHomepage := "", libraryRoots := (cons "PrismManifestReceipt.App.dispatch" (nil String)), acceptanceVectors := (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "pass" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginy@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 4" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                        xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 4" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000002docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "pass" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000004docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "pass" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx:1.25                                                                                                                                                                            docker.io/library/nginx:1.25                                                                                                                                                                            dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 4" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000002docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx:1.25                                                                                                                                                                            docker.io/library/nginx:1.25                                                                                                                                                                            dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 4" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 2" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 2" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeemanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 3" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "cannot check 3" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc404bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 3" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc503bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "cannot check 3" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd503dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "cannot check 5" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 1" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" : Bytes), response := (prim utf8_encode "fail 5" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" : Bytes), response := (prim utf8_encode "fail 4" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc503bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "fail 2" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000000docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000005docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddocker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "r1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc200bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbmanifest1qqqsample..............................................................manifest1qqqsample..............................................................0193a000-0000-7000-8000-000000000001............................0193a000-0000-7000-8000-000000000001............................00000000000000000000000000000000000000000000000000000000000000001docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         docker.io/library/nginx@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd                                                                                                         dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd200ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := (prim utf8_encode "hello" : Bytes), response := (prim utf8_encode "invalid request" : Bytes)}) (nil Foundation.View.Text.V1.Model::AcceptanceVector)))))))))))))))))))))))), entryRoot := "PrismManifestReceipt.App.dispatch", coreContract := "hologram:guest/core-wasm@1", requestMaximum := (3000 : UInt32), responseMaximum := (128 : UInt32), guestAllocationMaximum := (65536 : UInt32), capabilitiesEmpty := true, fatArchive := true, primaryLayer := (0 : UInt8), viewLayer := (1 : UInt8), view := (record Foundation.View.Text.V1.Model::TextView {title := "manifest-receipt", heading := "Deploy receipt check", inputLabel := "One receipt line", submitLabel := "Judge", outputLabel := "pass, cannot check <n> or fail <n>", inputError := "Invalid request", responseError := "Invalid response"})})
+}
+\end{semanticmodule}
+\end{lexlean}

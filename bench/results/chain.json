@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-22T13:53:51.797Z",
+ "machine": {
+  "cpu": "AMD RYZEN AI MAX 390 w/ Radeon 8050S           ",
+  "cores": 24,
+  "memoryMB": 28312,
+  "os": "Windows_NT 10.0.26300",
+  "node": "v22.21.0"
+ },
+ "chain": "manifest-ledger-mainnet",
+ "height": "10065978",
+ "blockTime": "2026-12-22T13:34:28.423795984Z",
+ "pagesRead": 24,
+ "leases": 2369,
+ "tenants": 11,
+ "providers": 3,
+ "firstCreated": "2026-05-28T03:53:12.731615885Z",
+ "lastCreated": "2026-12-22T03:11:03.023563381Z",
+ "byState": {
+  "LEASE_STATE_CLOSED": 1476,
+  "LEASE_STATE_ACTIVE": 412,
+  "LEASE_STATE_EXPIRED": 272,
+  "LEASE_STATE_REJECTED": 209
+ },
+ "withHash": 2366,
+ "withoutHash": 3,
+ "distinctHashes": 2318,
+ "leasesWhoseHashRepeats": 60,
+ "largestRepeat": 20,
+ "rejectionReasons": {
+  "image pull failed": 115,
+  "container exited during startup": 55,
+  "invalid manifest": 20,
+  "callback timeout": 13,
+  "container exited during startup; rollback failed": 4,
+  "provisioning failed": 1,
+  "image not allowed": 1
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "at": "2026-12-22T13:53:51.799Z",
+ "machine": {
+  "cpu": "AMD RYZEN AI MAX 390 w/ Radeon 8050S           ",
+  "cores": 24,
+  "memoryMB": 28312,
+  "os": "Windows_NT 10.0.26300",
+  "node": "v22.21.0"
+ },
+ "requests": 56,
+ "images": [
+  {
+   "name": "library/nginx:1.25",
+   "tokenMs": [
+    267.9,
+    309.6
+   ],
+   "warmMs": [
+    429.3,
+    401.9
+   ],
+   "coldHeadMs": 537.9,
+   "firstDigest": "sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+   "firstAt": "2026-12-22T13:35:21.747Z",
+   "status": 200,
+   "getMs": 409,
+   "bytes": 10272,
+   "storedAs": "b819763ad04e6ad141d6cc6b521133579b6e5129dea6b39b3e8f6ce0d33163d2",
+   "againDigest": "sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+   "againAt": "2026-12-22T13:53:23.616Z",
+   "coldPinMs": 805.8,
+   "warmPinMedianMs": 401.9,
+   "moved": false,
+   "intervalMin": 18
+  },
+  {
+   "name": "library/redis:8.4",
+   "tokenMs": [
+    209.5,
+    119.4
+   ],
+   "warmMs": [
+    397.8,
+    407.8
+   ],
+   "coldHeadMs": 183.2,
+   "firstDigest": "sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+   "firstAt": "2026-12-22T13:35:28.417Z",
+   "status": 200,
+   "getMs": 409.9,
+   "bytes": 10213,
+   "storedAs": "e7a8fe458091cfd9668d280145fd7ee11b7c91aadb85176fdcd7c77e1249c701",
+   "againDigest": "sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6",
+   "againAt": "2026-12-22T13:53:26.130Z",
+   "coldPinMs": 392.7,
+   "warmPinMedianMs": 397.8,
+   "moved": false,
+   "intervalMin": 18
+  },
+  {
+   "name": "library/nginx:latest",
+   "tokenMs": [
+    210.4,
+    124.9
+   ],
+   "warmMs": [
+    409.8,
+    417
+   ],
+   "coldHeadMs": 174.9,
+   "firstDigest": "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+   "firstAt": "2026-12-22T13:35:35.071Z",
+   "status": 200,
+   "getMs": 411,
+   "bytes": 10236,
+   "storedAs": "3e01841f3da8e5e1a7e431148180894834b44c53b6c0f7913813dcd64b78db4b",
+   "againDigest": "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+   "againAt": "2026-12-22T13:53:28.682Z",
+   "coldPinMs": 385.3,
+   "warmPinMedianMs": 409.8,
+   "moved": false,
+   "intervalMin": 17.9
+  },
+  {
+   "name": "library/postgres:16",
+   "tokenMs": [
+    191,
+    152.2
+   ],
+   "warmMs": [
+    443.4,
+    394.3
+   ],
+   "coldHeadMs": 165.1,
+   "firstDigest": "sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+   "firstAt": "2026-12-22T13:35:41.702Z",
+   "status": 200,
+   "getMs": 401.5,
+   "bytes": 10237,
+   "storedAs": "d034dd969dad423da6cb71d06a55667ee7fc03922fbb578e10cc851a455030e6",
+   "againDigest": "sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+   "againAt": "2026-12-22T13:53:31.260Z",
+   "coldPinMs": 356.1,
+   "warmPinMedianMs": 394.3,
+   "moved": false,
+   "intervalMin": 17.8
+  },
+  {
+   "name": "library/node:22-alpine",
+   "tokenMs": [
+    207.9,
+    122.6
+   ],
+   "warmMs": [
+    461,
+    402.5
+   ],
+   "coldHeadMs": 172,
+   "firstDigest": "sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+   "firstAt": "2026-12-22T13:35:48.369Z",
+   "status": 200,
+   "getMs": 423.9,
+   "bytes": 6406,
+   "storedAs": "500aadc15495f8307c8304a7f99aefc15005b044c341d7668ce33a01e95d9ede",
+   "againDigest": "sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+   "againAt": "2026-12-22T13:53:33.798Z",
+   "coldPinMs": 379.9,
+   "warmPinMedianMs": 402.5,
+   "moved": false,
+   "intervalMin": 17.8
+  },
+  {
+   "name": "library/python:3.12-slim",
+   "tokenMs": [
+    199.8,
+    147
+   ],
+   "warmMs": [
+    424.2,
+    451.2
+   ],
+   "coldHeadMs": 177.2,
+   "firstDigest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+   "firstAt": "2026-12-22T13:35:55.075Z",
+   "status": 200,
+   "getMs": 418.3,
+   "bytes": 10373,
+   "storedAs": "f15ed76dcac99a00d8243f60b81c4760732b06d7634f076ddbabbda9fd4aa756",
+   "againDigest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+   "againAt": "2026-12-22T13:53:36.352Z",
+   "coldPinMs": 377,
+   "warmPinMedianMs": 424.2,
+   "moved": false,
+   "intervalMin": 17.7
+  },
+  {
+   "name": "ollama/ollama:latest",
+   "tokenMs": [
+    200.4,
+    124.9
+   ],
+   "warmMs": [
+    451,
+    403.1
+   ],
+   "coldHeadMs": 190.8,
+   "firstDigest": "sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+   "firstAt": "2026-12-22T13:36:01.803Z",
+   "status": 200,
+   "getMs": 417,
+   "bytes": 647,
+   "storedAs": "db5722135200e969bcdac0361fc239902a4818341daf692f0710503ea89a2eaa",
+   "againDigest": "sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+   "againAt": "2026-12-22T13:53:38.886Z",
+   "coldPinMs": 391.20000000000005,
+   "warmPinMedianMs": 403.1,
+   "moved": false,
+   "intervalMin": 17.6
+  },
+  {
+   "name": "open-webui/open-webui:main",
+   "tokenMs": [
+    188.8,
+    194.2
+   ],
+   "warmMs": [
+    236.1,
+    249.8
+   ],
+   "coldHeadMs": 240.8,
+   "firstDigest": "sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
+   "firstAt": "2026-12-22T13:36:08.550Z",
+   "status": 200,
+   "getMs": 255.9,
+   "bytes": 1611,
+   "storedAs": "401a0817fb2b014cf71cce6351b382a1d2c9f8e6b3841648bcd98c6e558a64cb",
+   "againDigest": "sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6",
+   "againAt": "2026-12-22T13:53:41.296Z",
+   "coldPinMs": 429.6,
+   "warmPinMedianMs": 236.1,
+   "moved": false,
+   "intervalMin": 17.5
+  }
+ ]
+}

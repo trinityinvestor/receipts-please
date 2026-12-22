@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-22T14:15:59.585Z",
+ "machine": {
+  "cpu": "AMD RYZEN AI MAX 390 w/ Radeon 8050S           ",
+  "cores": 24,
+  "memoryMB": 28312,
+  "os": "Windows_NT 10.0.26300",
+  "node": "v22.21.0"
+ },
+ "holo": "app/.prism/build/manifest-receipt.holo",
+ "workload": "every mainnet lease with a hash, in chain order; real hash, tenant and provider; image half synthetic (one nginx record)",
+ "lines": 2366,
+ "lineBytes": 1337,
+ "rounds": 5,
+ "passes": 2366,
+ "repeatedLines": 48,
+ "answersDiffer": 0,
+ "directMs": 188,
+ "directPerSecond": 12555,
+ "lookupMs": 204,
+ "lookupPerSecond": 11573,
+ "oneLookupOfAKeptLineNs": 4300,
+ "oneJudgementNs": 79647,
+ "note": "BLAKE3 here is the JavaScript one in the installed prism-code. Single thread. The lookup helps only where identical lines repeat."
+}
