@@ -6,15 +6,43 @@ Everything is a self-verifying object, addressed by its hash. A Manifest lease a
 
 ## Open it
 
-https://uor.foundation/prism/holospace/space.html#app=blake3:581b22f6c6a3cdd22ed05352678abf9361aca28fc8a620451af1663a4c36bee8&from=https%3A%2F%2Fraw.githubusercontent.com%2Ftrinityinvestor%2Freceipts-please%2Fmain%2F
+https://uor.foundation/prism/holospace/space.html#app=blake3:7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232&from=https%3A%2F%2Fraw.githubusercontent.com%2Ftrinityinvestor%2Freceipts-please%2Fmain%2F
 
 Your browser takes the bytes only if they hash to the label in the link. Then try to fool it.
+
+## What Manifest gains
+
+A tenant who can check needs no promise. One record, five checks, no change to the chain.
+
+| | Today | With a receipt | Basis |
+|---|---|---|---|
+| Who can check a deployment | The tenant trusts the provider | Anyone holding the receipt, without trusting the sender | Rules proved by Lean's kernel |
+| Manifest hash on the lease | On 2,366 of 2,369 leases; compared by no one outside | Compared on every check | Counted on mainnet |
+| Image identity | A tag, which can move | A digest; a tag never passes | Proved; 14 swaps tried, none passed |
+| A bad image is known | About 16 s after the lease is made | About 0.4 s before it | Measured: 115 rejected leases; 8 public images, one computer |
+| Leases that never ran | 481 of 2,369 | Up to 136 of them knowable beforehand | Counted; an upper bound, not yet shown |
+| After an update | The hash on the lease no longer matches | Each receipt names the one before it | In the record; not on chain |
+| Cost of a verdict | No check exists | About 80 microseconds; all 2,366 leases in 188 ms | Measured, one thread |
+| That the provider ran these bytes | Not shown | Not shown; needs one field from the provider | Open |
+
+## Fits what you run
+
+Nothing replaced. The receipt sits beside the lease and speaks the formats Manifest already uses.
+
+| | What it takes | Basis |
+|---|---|---|
+| The chain | No change. The receipt reads the manifest hash the lease already carries | Read from the public mainnet endpoint: 2,369 leases, 25 requests |
+| Manifests | No change. The same bytes, hashed with SHA-256 as today | Checked: our hash is the form the lease field holds |
+| Images | Standard OCI digests from the registries you already pull from | Read from Docker Hub and ghcr: 8 images, 56 requests, none refused |
+| Tenants | One extra record beside the manifest; images pinned by digest | Shown on this page |
+| Providers | One field to add: the digest actually pulled | Not built; not run inside provider software |
+| Checking | Any browser or Node.js 22; no account, no token, no server | This page; one command in the repository |
 
 ## Check it yourself
 
 Node.js 22 or later, nothing else. Run the published app:
 
-    npx prism-code@0.11.15 run "holo://blake3:581b22f6c6a3cdd22ed05352678abf9361aca28fc8a620451af1663a4c36bee8?from=github:trinityinvestor/receipts-please"
+    npx prism-code@0.11.15 run "holo://blake3:7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232?from=github:trinityinvestor/receipts-please"
 
 Or re-prove it from this source. Lean's kernel checks every theorem on your machine and every example is replayed:
 
@@ -33,7 +61,7 @@ Or re-prove it from this source. Lean's kernel checks every theorem on your mach
 | `bench/` | Scripts that read public endpoints and time things, the raw reads, and the results. |
 | `BENCHMARKS.md` | Every figure, with hardware, workload, sample and what is absent. |
 | `model/`, `features/` | The register of each guarantee, its theorem and its scenario. |
-| `581b22f6…`, `1ca123dd…` | Two builds of the app, each a file named by its BLAKE3 hash. The first is current. |
+| `7460c338…` | The current build of the app, a file named by its BLAKE3 hash. Three earlier builds sit beside it under their own hashes. |
 | `b6e1b47b…`, `derived/` | The proof bundle and the pointer from the model to it. |
 
 Every decision is in the two LexLean files. The page and the scripts are thin shells: they draw, fetch and count. LexLean has no prose form, so this README and the page text are written by hand.

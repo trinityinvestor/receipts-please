@@ -74,6 +74,46 @@
         <p class="text-muted-foreground">The hash is there. But the manifest is off-chain, it names images by tag, and an update breaks the match. The receipt closes all three.</p>
       </section>
 
+      <section class="grid gap-4" aria-labelledby="edge">
+        <header data-slot="page-header">
+          <h2 id="edge">What Manifest gains</h2>
+          <p>A tenant who can check needs no promise. One record, five checks, no change to the chain.</p>
+        </header>
+        <table data-slot="table">
+          <caption class="sr-only">Manifest today against Manifest with a receipt</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Today</th><th scope="col">With a receipt</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Who can check a deployment</th><td>The tenant trusts the provider</td><td>Anyone holding the receipt, without trusting the sender</td><td class="text-muted-foreground">Rules proved by Lean's kernel</td></tr>
+            <tr><th scope="row">Manifest hash on the lease</th><td>On 2,366 of 2,369 leases; compared by no one outside</td><td>Compared on every check</td><td class="text-muted-foreground">Counted on mainnet</td></tr>
+            <tr><th scope="row">Image identity</th><td>A tag, which can move</td><td>A digest; a tag never passes</td><td class="text-muted-foreground">Proved; 14 swaps tried, none passed</td></tr>
+            <tr><th scope="row">A bad image is known</th><td>About 16 s after the lease is made</td><td>About 0.4 s before it</td><td class="text-muted-foreground">Measured: 115 rejected leases; 8 public images, one computer</td></tr>
+            <tr><th scope="row">Leases that never ran</th><td>481 of 2,369</td><td>Up to 136 of them knowable beforehand</td><td class="text-muted-foreground">Counted; an upper bound, not yet shown</td></tr>
+            <tr><th scope="row">After an update</th><td>The hash on the lease no longer matches</td><td>Each receipt names the one before it</td><td class="text-muted-foreground">In the record; not on chain</td></tr>
+            <tr><th scope="row">Cost of a verdict</th><td>No check exists</td><td>About 80 microseconds; all 2,366 leases in 188 ms</td><td class="text-muted-foreground">Measured, one thread</td></tr>
+            <tr><th scope="row">That the provider ran these bytes</th><td>Not shown</td><td>Not shown; needs one field from the provider</td><td class="text-muted-foreground">Open</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="grid gap-4" aria-labelledby="fits">
+        <header data-slot="page-header">
+          <h2 id="fits">Fits what you run</h2>
+          <p>Nothing replaced. The receipt sits beside the lease and speaks the formats Manifest already uses.</p>
+        </header>
+        <table data-slot="table">
+          <caption class="sr-only">What integration asks of each part of Manifest</caption>
+          <thead><tr><th scope="col"></th><th scope="col">What it takes</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The chain</th><td>No change. The receipt reads the manifest hash the lease already carries</td><td class="text-muted-foreground">Read from the public mainnet endpoint: 2,369 leases, 25 requests</td></tr>
+            <tr><th scope="row">Manifests</th><td>No change. The same bytes, hashed with SHA-256 as today</td><td class="text-muted-foreground">Checked: our hash is the form the lease field holds</td></tr>
+            <tr><th scope="row">Images</th><td>Standard OCI digests from the registries you already pull from</td><td class="text-muted-foreground">Read from Docker Hub and ghcr: 8 images, 56 requests, none refused</td></tr>
+            <tr><th scope="row">Tenants</th><td>One extra record beside the manifest; images pinned by digest</td><td class="text-muted-foreground">Shown on this page</td></tr>
+            <tr><th scope="row">Providers</th><td>One field to add: the digest actually pulled</td><td class="text-muted-foreground">Not built; not run inside provider software</td></tr>
+            <tr><th scope="row">Checking</th><td>Any browser or Node.js 22; no account, no token, no server</td><td class="text-muted-foreground">This page; one command in the repository</td></tr>
+          </tbody>
+        </table>
+      </section>
+
       <section class="grid gap-4" aria-labelledby="differs">
         <header data-slot="page-header">
           <h2 id="differs">Not another hash</h2>
