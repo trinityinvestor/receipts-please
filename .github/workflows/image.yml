@@ -32,13 +32,24 @@ jobs:
           const [viewer, app] = process.argv.slice(2);
           const pin = JSON.parse(readFileSync('tools/node_modules/prism-code/src/holospace-release.json', 'utf8'));
           let bytes = 0;
+          const elsewhere = {
+            'terminal/xterm/LICENSE-xterm': ['https://unpkg.com/@xterm/xterm@6.0.0/LICENSE'],
+            'terminal/xterm/LICENSE-addon-fit': ['https://unpkg.com/@xterm/addon-fit@0.11.0/LICENSE'],
+          };
           let skipped = 0;
           for (const file of pin.files) {
             if (file.path.startsWith('fixtures/')) { skipped += 1; continue; }
-            const response = await fetch(viewer + file.path);
-            if (!response.ok) throw new Error(`${file.path}: HTTP ${response.status}`);
-            const body = new Uint8Array(await response.arrayBuffer());
-            if (`blake3:${blake3Hex(body)}` !== file.blake3) throw new Error(`${file.path}: bytes do not match the pinned hash`);
+            // The viewer's site does not serve its licence files. Each is taken from its source
+            // instead and, like every other file, kept only if its bytes match the pin.
+            const places = [viewer + file.path, `https://raw.githubusercontent.com/${pin.repository}/${pin.commit}/${file.path}`, ...(elsewhere[file.path] ?? [])];
+            let body = null;
+            for (const place of places) {
+              const response = await fetch(place);
+              if (!response.ok) continue;
+              const got = new Uint8Array(await response.arrayBuffer());
+              if (`blake3:${blake3Hex(got)}` === file.blake3) { body = got; break; }
+            }
+            if (!body) throw new Error(`${file.path}: no source gave bytes that match the pinned hash`);
             mkdirSync(dirname(join('site', file.path)), { recursive: true });
             writeFileSync(join('site', file.path), body);
             bytes += body.length;
