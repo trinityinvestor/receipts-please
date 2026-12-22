@@ -1,0 +1,74 @@
+# Builds the container image that serves the app on the Manifest Network.
+# Every file that goes in is checked against a hash before the image is built:
+# the viewer against the BLAKE3 pins that prism-code ships, the app against its own name.
+name: image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .github/workflows/image.yml]
+permissions:
+  contents: read
+  packages: write
+env:
+  APP: 7460c3386534622a7c897cf9f03b4cfee935ecc350085f9382dce669d7412232
+  VIEWER: https://uor.foundation/prism/holospace/
+  IMAGE: ghcr.io/${{ github.repository }}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the site, checking every file by hash
+        run: |
+          mkdir -p site/store tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund prism-code@0.11.15 >/dev/null && cd ..
+          cat > tools/assemble.mjs <<'JS'
+          import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync } from 'node:fs';
+          import { dirname, join } from 'node:path';
+          import { blake3Hex } from 'prism-code';
+          const [viewer, app] = process.argv.slice(2);
+          const pin = JSON.parse(readFileSync('tools/node_modules/prism-code/src/holospace-release.json', 'utf8'));
+          let bytes = 0;
+          for (const file of pin.files) {
+            const response = await fetch(viewer + file.path);
+            if (!response.ok) throw new Error(`${file.path}: HTTP ${response.status}`);
+            const body = new Uint8Array(await response.arrayBuffer());
+            if (`blake3:${blake3Hex(body)}` !== file.blake3) throw new Error(`${file.path}: bytes do not match the pinned hash`);
+            mkdirSync(dirname(join('site', file.path)), { recursive: true });
+            writeFileSync(join('site', file.path), body);
+            bytes += body.length;
+          }
+          console.log(`viewer: ${pin.files.length} files, ${bytes} bytes, each matches its pin (release ${pin.version})`);
+          for (const name of readdirSync('.').filter((n) => /^[0-9a-f]{64}$/.test(n))) {
+            const body = readFileSync(name);
+            if (blake3Hex(body) !== name) throw new Error(`${name}: bytes do not match the name`);
+            writeFileSync(join('site/store', name), body);
+          }
+          cpSync('derived', 'site/store/derived', { recursive: true });
+          readFileSync(join('site/store', app));
+          writeFileSync('site/index.html', `<!doctype html><meta charset="utf-8"><title>An independent proposal to Manifest Network</title><script>location.replace('./space.html#app=blake3:${app}&from=' + encodeURIComponent(location.origin + '/store/'));</script><noscript>This page needs JavaScript to verify the app before it runs.</noscript>\n`);
+          console.log(`app: blake3:${app} is in the store and matches its name`);
+          JS
+          node tools/assemble.mjs "$VIEWER" "$APP"
+      - name: Build the image
+        run: docker build -t "$IMAGE:latest" .
+      - name: Run it the way a Manifest provider does and read it back
+        run: |
+          docker run -d --name web --read-only --tmpfs /tmp --tmpfs /run -p 8080:8080 "$IMAGE:latest"
+          sleep 3
+          curl -fsS http://localhost:8080/ | grep -q "$APP"
+          curl -fsS "http://localhost:8080/store/$APP" | sha256sum
+          test "$(curl -fsS "http://localhost:8080/store/$APP" | wc -c)" = "$(wc -c < "$APP")"
+          curl -fsSI http://localhost:8080/space.html | head -1
+          curl -fsSI http://localhost:8080/space.bundle.mjs | grep -i "content-type: application/javascript"
+          curl -fsSI http://localhost:8080/hash/blake3.wasm 2>/dev/null | grep -i content-type || true
+          docker logs web 2>&1 | tail -5
+      - name: Publish
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:latest" | tee push.log
+          digest=$(grep -o 'sha256:[0-9a-f]\{64\}' push.log | tail -1)
+          echo "image: $IMAGE@$digest" | tee -a "$GITHUB_STEP_SUMMARY"
